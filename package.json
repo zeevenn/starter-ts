@@ -1,0 +1,83 @@
+{
+  "name": "@zeevenn/starter-ts",
+  "type": "module",
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.18.3",
+  "description": "_description_",
+  "author": "ziven <contact@ziven.me>",
+  "license": "MIT",
+  "homepage": "https://github.com/zeevenn/starter-ts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeevenn/starter-ts.git"
+  },
+  "bugs": "https://github.com/zeevenn/starter-ts/issues",
+  "keywords": [],
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "dev": "tsdown --watch",
+    "lint": "eslint",
+    "prepublishOnly": "pnpm build",
+    "release": "release-it",
+    "typecheck": "tsc --noEmit",
+    "prepare": "simple-git-hooks",
+    "start": "tsx src/index.ts",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:cli",
+    "@release-it/conventional-changelog": "catalog:cli",
+    "@types/node": "catalog:types",
+    "eslint": "catalog:cli",
+    "lint-staged": "catalog:cli",
+    "prettier": "catalog:cli",
+    "release-it": "catalog:cli",
+    "simple-git-hooks": "catalog:cli",
+    "tsdown": "catalog:cli",
+    "tslib": "catalog:cli",
+    "tsx": "catalog:cli",
+    "typescript": "catalog:cli",
+    "vitest": "catalog:testing"
+  },
+  "release-it": {
+    "git": {
+      "commitMessage": "chore: release ${version}",
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": true
+    },
+    "github": {
+      "release": true
+    },
+    "plugins": {
+      "@release-it/conventional-changelog": {
+        "infile": "CHANGELOG.md",
+        "preset": {
+          "name": "angular"
+        }
+      }
+    }
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged"
+  },
+  "lint-staged": {
+    "*": "eslint --fix"
+  }
+}
