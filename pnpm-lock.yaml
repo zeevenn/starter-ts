@@ -15,6 +15,9 @@ catalogs:
     eslint:
       specifier: ^9.38.0
       version: 9.38.0
+    lint-staged:
+      specifier: ^16.2.5
+      version: 16.2.5
     prettier:
       specifier: ^3.6.2
       version: 3.6.2
@@ -62,7 +65,7 @@ importers:
         specifier: catalog:cli
         version: 9.38.0(jiti@2.6.1)
       lint-staged:
-        specifier: 16.2.5
+        specifier: catalog:cli
         version: 16.2.5
       prettier:
         specifier: catalog:cli
